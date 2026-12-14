@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Monitor Biomètric - TdR</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body data-theme="clar">
+
+  <!-- ============ ONBOARDING (nom + edat, primer cop) ============ -->
+  <div id="pantalla-onboarding" class="onboarding">
+    <div class="onboarding-contingut">
+      <svg class="onboarding-icona" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 56C32 56 10 42 6.2 29.2 3.4 20 8.2 10 18.2 10c5.6 0 9.2 3.2 13.8 8.4C36.6 13.2 40.2 10 45.8 10c10 0 14.8 10 12 19.2C54 42 32 56 32 56z" fill="#817cff"/>
+        <path d="M20 39.5h6.5l2.5-5 5 10 2.5-5h8.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h1>Monitor Biomètric</h1>
+      <p>Introdueix les teves dades per començar</p>
+
+      <label for="onboarding-nom">Nom</label>
+      <input type="text" id="onboarding-nom" placeholder="El teu nom">
+      <label for="onboarding-edat">Edat</label>
+      <input type="number" id="onboarding-edat" placeholder="La teva edat" min="1" max="120">
+
+      <button id="btn-onboarding-continuar" class="boto-principal">Continuar</button>
+    </div>
+  </div>
+
+  <!-- ============ APP ============ -->
+  <div id="app" class="app-contenidor oculta">
+
+    <header class="capcalera-app">
+      <span class="titol-app" id="titol-salutacio">Monitor Biomètric</span>
+      <button id="btn-tema" class="boto-tema" title="Canviar tema">
+        <svg id="icona-tema" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- ---------- VISTA: INICI / LECTURA ---------- -->
+    <section id="vista-inici" class="vista vista-activa">
+
+      <div class="fila-valors">
+        <div class="targeta-principal">
+          <div class="valor-gran" id="valor-fc">--</div>
+          <div class="etiqueta-valor">bpm</div>
+          <div class="missatge-estat" id="missatge-fc"></div>
+        </div>
+
+        <div class="targeta-secundaria">
+          <div class="valor-mitja" id="valor-spo2">--</div>
+          <div class="etiqueta-valor">% SpO2</div>
+          <div class="missatge-estat" id="missatge-spo2"></div>
+        </div>
+      </div>
+
+      <aside id="mascota-salut" class="mascota-salut" data-estat="espera" aria-live="polite">
+        <div class="mascota-avatar" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <g class="puls-cos">
+              <path class="puls-heart" d="M32 56C32 56 10 42 6.2 29.2 3.4 20 8.2 10 18.2 10c5.6 0 9.2 3.2 13.8 8.4C36.6 13.2 40.2 10 45.8 10c10 0 14.8 10 12 19.2C54 42 32 56 32 56z" fill="#817cff"/>
+              <path class="puls-llum" d="M19 17.5c-2.6 0-4.8 1.4-6.2 3.8" stroke="rgba(255,255,255,.55)" stroke-width="3.2" stroke-linecap="round"/>
+            </g>
+            <g class="puls-uils neutres">
+              <circle cx="25.5" cy="27" r="3.3" fill="#4a2b3a"/>
+              <circle cx="38.5" cy="27" r="3.3" fill="#4a2b3a"/>
+              <circle cx="24.7" cy="26" r="1.1" fill="#fff" opacity=".85"/>
+              <circle cx="37.7" cy="26" r="1.1" fill="#fff" opacity=".85"/>
+            </g>
+            <g class="puls-uils feliços">
+              <path d="M21.5 27q2.2-2.6 4.5 0M38 27q2.2-2.6 4.5 0" stroke="#4a2b3a" stroke-width="2.6" stroke-linecap="round"/>
+            </g>
+            <g class="puls-uils concentrats">
+              <ellipse cx="25.5" cy="27" rx="3.3" ry="1.8" fill="#4a2b3a"/>
+              <ellipse cx="38.5" cy="27" rx="3.3" ry="1.8" fill="#4a2b3a"/>
+            </g>
+            <g class="puls-galtones">
+              <circle cx="21.5" cy="34" r="2.8" fill="#cfcbfe"/>
+              <circle cx="42.5" cy="34" r="2.8" fill="#cfcbfe"/>
+            </g>
+            <path class="puls-ecg" d="M19 41.5h7l2.5-5 5 10 2.5-5h9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="mascota-bombolla" id="mascota-text">Comencem quan vulguis</div>
+      </aside>
+
+      <button id="btn-iniciar-mesura" class="boto-principal boto-iniciar">Comença una sessió</button>
+
+      <div class="barra-progres-container">
+        <div class="barra-progres-fons">
+          <div class="barra-progres-omplert" id="barra-progres"></div>
+        </div>
+      </div>
+
+      <div class="estat-sessio">
+        <span id="qualitat-senyal" class="etiqueta-qualitat espera">Sense lectura</span>
+        <span id="temps-sessio" class="temps-sessio"></span>
+      </div>
+      <p class="info-connexio" id="info-connexio"></p>
+
+      <div class="fila-stats">
+        <div class="stat-caixa">
+          <span class="stat-etiqueta">Mitjana FC</span>
+          <span class="stat-valor" id="mitjana-fc">--</span>
+        </div>
+        <div class="stat-caixa">
+          <span class="stat-etiqueta">Mitjana SpO2</span>
+          <span class="stat-valor" id="mitjana-spo2">--</span>
+        </div>
+      </div>
+
+      <div class="grafica-container">
+        <div class="grafica-capcalera">
+          <div>
+            <h2>Historial del dispositiu</h2>
+            <p id="grafica-descripcio">Freqüència cardíaca (bpm)</p>
+          </div>
+        </div>
+        <div class="selector-grafica" role="group" aria-label="Dada que es mostra a la gràfica">
+          <button class="selector-grafica-boto actiu" data-metrica="fc">Freqüència</button>
+          <button class="selector-grafica-boto" data-metrica="spo2">Oxigen</button>
+        </div>
+        <div class="grafica-wrapper oculta">
+          <canvas id="grafica-historial"></canvas>
+        </div>
+        <p id="grafica-buida" class="grafica-buida">L'historial del dispositiu apareixerà aquí quan hi hagi dades.</p>
+      </div>
+    </section>
+
+    <!-- ---------- VISTA: HISTORIAL / PERFIL ---------- -->
+    <section id="vista-historial" class="vista">
+      <h2 class="titol-vista">El teu perfil</h2>
+
+      <div class="targeta-perfil">
+        <label for="input-nom">Nom</label>
+        <input type="text" id="input-nom" placeholder="El teu nom">
+        <label for="input-edat">Edat</label>
+        <input type="number" id="input-edat" placeholder="La teva edat" min="1" max="120">
+        <button id="btn-guardar-perfil" class="boto-secundari">Actualitzar perfil</button>
+        <button id="btn-canviar-perfil" class="boto-text">Canviar de perfil</button>
+      </div>
+
+      <div id="ultima-fitxa" class="ultima-fitxa oculta"></div>
+
+      <h2 class="titol-vista">Fitxes guardades</h2>
+      <div id="llista-fitxes" class="llista-fitxes">
+        <p class="text-buit">Encara no has guardat cap lectura.</p>
+      </div>
+
+      <h2 class="titol-vista">Exporta les dades</h2>
+      <div class="targeta-export">
+        <p>Descarrega les teves lectures en format CSV per analitzar-les a Excel o Google Sheets.</p>
+        <div class="export-botons">
+          <button id="btn-exportar-resum" class="boto-secundari">Exportar resum (CSV)</button>
+          <button id="btn-exportar-detall" class="boto-secundari">Exportar lectures (CSV)</button>
+        </div>
+        <p class="export-nota" id="export-nota"></p>
+      </div>
+
+      <div class="mascota-mini mascota-perfil" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M32 56C32 56 10 42 6.2 29.2 3.4 20 8.2 10 18.2 10c5.6 0 9.2 3.2 13.8 8.4C36.6 13.2 40.2 10 45.8 10c10 0 14.8 10 12 19.2C54 42 32 56 32 56z" fill="#817cff"/><path d="M20 39.5h6.5l2.5-5 5 10 2.5-5h8.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Les teves lectures, sempre a prop</span>
+      </div>
+
+      <div id="detall-lectura" class="detall-lectura oculta">
+        <div class="detall-capcalera">
+          <div>
+            <h2 id="detall-titol">Detall de la lectura</h2>
+            <p id="detall-subtitol"></p>
+          </div>
+          <button id="btn-tancar-detall" class="boto-tancar" aria-label="Tancar el detall">×</button>
+        </div>
+        <div id="detall-resum" class="detall-resum"></div>
+        <div class="detall-grafica-container">
+          <canvas id="grafica-detall"></canvas>
+        </div>
+        <div class="taula-wrapper">
+          <table class="taula-lectures">
+            <thead>
+              <tr><th>Hora</th><th>Segons</th><th>FC</th><th>SpO2</th></tr>
+            </thead>
+            <tbody id="detall-valors"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- VISTA: INFO ---------- -->
+    <section id="vista-info" class="vista">
+      <h2 class="titol-vista">Sobre el projecte</h2>
+      <div class="targeta-info">
+        <p>
+          Aquesta aplicaió forma part d'un Treball de Recerca de Batxillerat
+          sobre dades biomètriques de salut: <b>la freqüència cardíaca</b> i <b>la saturació d'oxigen (SpO2)</b>.
+        </p>
+        <p>
+          El prototip fa servir un sensor <b>MAX30102</b>, basat en la tecnologia de
+          fotopletismografia (PPG), connectat a una placa <b>ESP32 STEAMakers</b>.
+          Les dades s'envien a través d'Internet i es mostren aquí en temps real.
+        </p>
+        <p>
+          Aquesta pàgina forma part de la comparativa entre aquest prototip casolà,
+          diversos wearables comercials i un dispositiu mèdic de referència.
+        </p>
+        <p>
+          <b>
+          Aquest projecte té una finalitat exclusivament educativa i no substitueix un dispositiu mèdic professional.
+          </b>
+        </p>
+        <p>
+          Bernat Grasset Vilella
+        </p>
+        <p>
+          Institut Baix Camp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2026-27
+        </p>
+        <div class="mascota-mini mascota-info" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M32 56C32 56 10 42 6.2 29.2 3.4 20 8.2 10 18.2 10c5.6 0 9.2 3.2 13.8 8.4C36.6 13.2 40.2 10 45.8 10c10 0 14.8 10 12 19.2C54 42 32 56 32 56z" fill="#817cff"/><path d="M20 39.5h6.5l2.5-5 5 10 2.5-5h8.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>El teu assistent de lectura</span>
+        </div>
+      </div>
+        <button id="btn-sortir-app" class="boto-text">Sortir de la app</button>
+
+    </section>
+
+    <!-- ---------- NAVEGACIÓ INFERIOR (Perfil - Inici - Info) ---------- -->
+    <nav class="nav-inferior">
+      <button class="nav-boto" data-vista="vista-historial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+        <span>Perfil</span>
+      </button>
+      <button class="nav-boto nav-actiu" data-vista="vista-inici">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+        <span>Inici</span>
+      </button>
+      <button class="nav-boto" data-vista="vista-info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>
+        <span>Info</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
