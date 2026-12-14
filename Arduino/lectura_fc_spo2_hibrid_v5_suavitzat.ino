@@ -1,5 +1,5 @@
 /*
-  LECTURA DE FC I SpO2 + CONNEXIÓ HÍBRIDA (Internet o Access Point local) - v6
+  LECTURA DE FC I SpO2 + CONNEXIÓ HÍBRIDA (Internet o Access Point local) - VERSIÓ 6
   Placa: ESP32 STEAMakers | Sensor: MAX30102
 
   Canvis respecte a la v5 (suavitzat):
