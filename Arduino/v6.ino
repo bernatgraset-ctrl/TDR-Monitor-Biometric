@@ -1,5 +1,5 @@
 /*
-  LECTURA DE FC I SpO2 + CONNEXIÓ HÍBRIDA (Internet o Access Point local) - v1
+  LECTURA DE FC I SpO2 + CONNEXIÓ HÍBRIDA (Internet o Access Point local) - VERSIÓ 5
   Placa: ESP32 STEAMakers | Sensor: MAX30102
 
   Comportament:
