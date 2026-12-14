@@ -27,17 +27,17 @@ WiFiMulti wifiMulti;
 // ============ XARXES WIFI CONEGUDES ============
 // Afegeix aquí totes les xarxes que vulguis provar (casa, hotspot del mòbil...)
 // L'ESP32 provarà de connectar-se a la primera que trobi disponible.
-const char* XARXA_1_NOM = "MOVISTAR_566F";
-const char* XARXA_1_PASS = "AC24296964A83CC668BA";
+const char* XARXA_1_NOM = "NOM_WIFI_1";
+const char* XARXA_1_PASS = "CONTRASENYA_WIFI_1";
 
-const char* XARXA_2_NOM = "iPhone de Bernat";
-const char* XARXA_2_PASS = "BGraset1";
+const char* XARXA_2_NOM = "NOM_WIFI_2";
+const char* XARXA_2_PASS = "CONTRASENYA_WIFI_2";
 
 const unsigned long TEMPS_MAXIM_CONNEXIO = 10000;  // 10 segons provant de connectar
 
 // ============ ACCESS POINT (mode local, de reserva) ============
 const char* AP_NOM = "TdR_Biometric";
-const char* AP_PASS = "12345678";
+const char* AP_PASS = "CONTRASENYA_ACCESS_POINT";
 
 bool modeOnline = false;   // true = connectat a Internet (Firebase) | false = mode local (Access Point)
 
